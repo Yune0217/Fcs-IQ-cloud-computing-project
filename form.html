@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="website icon" type="png" href="Media/family-ic90on-8.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Cloud System-IQ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    form{
+         background-color: rgba(255, 255, 255, 0.398);
+         margin:50px 200px 50px 200px;
+         padding:15px 50px 15px 50px;
+         border-radius:24px;
+         box-shadow: 0 06px 11px rgba(0,0,0,0.3);
+         backdrop-filter: blur(10px);
+         font-size: 20px;
+         color: rgb(255, 255, 255);
+         border: 2px white solid;
+      }
+      label{
+        text-align: right;
+      }
+      h2,h3{
+         font-size:25px;
+    background-color:rgba(255, 255, 255, 0.349);
+    color: rgb(255, 255, 255);
+    border-style:solid;
+    text-align: center;
+    border-width: 10px;
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 10px;
+    padding: 10px;
+    text-shadow: 0 07px 04px rgba(0,0,0,0.3);
+      }
+      .upload{
+  background-color: #cccccc;
+  margin: 10px;
+  padding:8px 15px 8px 15px;
+  border-radius: 24px;
+  border:2px white solid ;
+  font-size: 22px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.upload:hover{
+  transform: translateY(-5px);
+  background-image: linear-gradient(to bottom left,blue,white);
+  border-color: blue;
+  box-shadow: 0 10px 20px lightblue;
+}
+input,.name,select{
+    background-color: rgb(202, 228, 255);
+           border-radius: 35px;
+           padding:8px 350px;
+           margin: 12px;
+           text-align: center;
+           border-style: none;
+}
+.del{
+  background-color: #cccccc;
+  margin: 10px;
+  padding:8px 15px 8px 15px;
+  border-radius: 24px;
+  border:2px white solid ;
+  font-size: 22px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.del:hover{
+  transform: translateY(-5px);
+  background-image: linear-gradient(to bottom left,blue,white);
+  border-color: blue;
+  box-shadow: 0 10px 20px lightblue;
+}
+</style>
+<body>
+    <header>
+        <div class="container01">
+  <div id="stars"></div>
+  <div id="stars2"></div>
+  <div id="stars3"></div>
+  <div><h1>FCS-<span>IQ<img src="Media/mimi.png" alt="cloud-icon" width="150px" height="150px" align="center"></span></h1><p>Family &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Cloud &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; System-IQ</p><br></div>
+</div>
+    </header>
+     <div class="form-container">
+    <form id="idForm"  method="post" action="" enctype="multipart/form-data" dir="rtl"><br>
+        <h2>تسجيل البيانــات الاساسية</h2><br>
+        <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" name="full_name" placeholder="Enter the full Name" class="name" required>
+        </div>
+        <div class="form-group">
+            <label>عدد أفراد العائلة</label>
+            <select id="familyCount" onchange="generateMemberInputs()">
+                <option value="0">Choose Number.. .</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+        <div id="familyMembersContainer"></div>
+        <br><hr><br>
+        <div class="file-upload-section">
+            <h3>المرفقات والوثائق</h3><br>
+            <div class="grid">
+                <div>
+                    <label>البطاقة التموينية</label>
+                    <input type="file" name="ration_card" required>
+                </div>
+                <div>
+                    <label>عقد الزواج</label>
+                    <input type="file" name="marriage_contract" required>
+                </div>
+                <div>
+                    <label>بطاقة السكن</label>
+                    <input type="file" name="residency_card" required>
+                </div>
+                <div>
+                    <label>سند ملكية المنزل</label>
+                    <input type="file" name="house_deed" required>
+                </div>
+            </div>
+        </div>
+        <br><hr><br>
+        <div class="form-group">
+            <label>جوازات السفر</label>
+            <select id="passportCount" onchange="generatePassportInputs()">
+                <option value="0">Choose Number.. .</option>
+                <script>
+                    for(let i=1; i<=8; i++) document.write(`<option value="${i}">${i}</option>`);
+                </script>
+            </select>
+        </div>
+        <div id="passportContainer"></div>
+        <br><hr><br>
+        <div class="form-group">
+            <label>رخص القيادة</label>
+            <select id="licenseCount" onchange="generateLicenseInputs()">
+                <option value="0">Choose Number.. .</option>
+                <script>
+                    for(let i=1; i<=5; i++) document.write(`<option value="${i}">${i}</option>`);
+                </script>
+            </select>
+        </div>
+        <div id="licenseContainer"></div>
+        <br><hr><br>
+        <button type="submit" class="upload">Upload All Data</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <button type="reset" class="del" > Delete</button>
+    </form>
+</div>
+<script>
+function generateMemberInputs() {
+    const count = document.getElementById('familyCount').value;
+    const container = document.getElementById('familyMembersContainer');
+    container.innerHTML = "";
+    for (let i = 1; i <= count; i++) {
+        const memberDiv = document.createElement('div');
+        memberDiv.className = 'family-member';
+        memberDiv.innerHTML = `
+            <span class="member-title">بيانات الفرد رقم ${i}</span>
+            <div class="grid">
+                <div>
+                    <label>رقم الهوية الوطنية</label>
+                    <input type="text" name="id_num_${i}" placeholder="0000000000" required>
+                </div>
+                <div>
+                    <label>تاريخ نفاذ الصلاحية</label>
+                    <input type="date" name="exp_date_${i}" required>
+                </div>
+            </div>
+        `;
+        container.appendChild(memberDiv);
+    }
+}
+function generatePassportInputs() {
+    const count = document.getElementById('passportCount').value;
+    const container = document.getElementById('passportContainer');
+    container.innerHTML = ""; 
+    for (let i = 1; i <= count; i++) {
+        const div = document.createElement('div');
+        div.className = 'family-member';
+        div.innerHTML = `
+            <span class="member-title">بيانات جواز السفر رقم ${i}</span>
+            <div class="grid">
+                <div><label>رقم الجواز</label><input type="text" name="passport_num_${i}" required></div>
+                <div><label>تاريخ النفاذ</label><input type="date" name="passport_exp_${i}" required></div>
+                <div><label>نسخة الجواز</label><input type="file" name="passport_file_${i}"></div>
+            </div>
+        `;
+        container.appendChild(div);
+    }
+}
+function generateLicenseInputs() {
+    const count = document.getElementById('licenseCount').value;
+    const container = document.getElementById('licenseContainer');
+    container.innerHTML = "";
+    for (let i = 1; i <= count; i++) {
+        const div = document.createElement('div');
+        div.className = 'family-member';
+        div.innerHTML = `
+            <span class="member-title">بيانات رخصة القيادة رقم ${i}</span>
+            <div class="grid">
+                <div><label>رقم الرخصة</label><input type="text" name="license_num_${i}" required></div>
+                <div><label>تاريخ النفاذ</label><input type="date" name="license_exp_${i}" required></div>
+                <div><label>نسخة الرخصة</label><input type="file" name="license_file_${i}"></div>
+            </div>
+        `;
+        container.appendChild(div);
+    }
+}
+    const { createClient } = supabase;
+const _supabaseURL = 'https://llqwvczeluezjyjwpcyy.supabase.co';
+const _supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxscXd2Y3plbHVlemp5andwY3l5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwMzY0MzgsImV4cCI6MjA4OTYxMjQzOH0.IONM7qZ7ylhgji-363CehPEVV9O2hCi_uvksDZ4qBAE';
+const supabaseClient = createClient(_supabaseURL,_supabaseKey);
+document.getElementById('idForm').onsubmit = async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    async function uploadFile(inputName) {
+        const file = formData.get(inputName);
+        if (!file || file.size === 0) return null;
+        const fileName = `${Date.now()}_${file.name}`;
+        const { data, error } = await supabaseClient.storage
+            .from('identity_files')
+            .upload(fileName, file);
+        if (error) throw error;
+        const { data: publicData } = supabaseClient.storage.from('identity_files').getPublicUrl(fileName);
+        return publicData.publicUrl;
+    }
+    try {
+        const rationUrl = await uploadFile('ration_card');
+        const marriageUrl = await uploadFile('marriage_contract');
+        const residencyUrl = await uploadFile('residency_card');
+        const houseUrl = await uploadFile('house_deed');
+        let familyDetails = { passports: [], licenses: [] };
+        for (let i = 1; i <= 8; i++) {
+            if (formData.get(`passport_num_${i}`)) {
+                familyDetails.passports.push({
+                    number: formData.get(`passport_num_${i}`),
+                    expiry: formData.get(`passport_exp_${i}`)
+                });
+            }
+        }
+        const { error: dbError } = await supabaseClient
+            .from('family_records')
+            .insert([{ 
+                full_name: formData.get('full_name'),
+                ration_card_url: rationUrl,
+                marriage_url: marriageUrl,
+                residency_url: residencyUrl,
+                house_url: houseUrl,
+                all_family_data: familyDetails 
+            }]);
+        if (dbError) throw dbError;
+        alert("Upload Done");
+    } catch (err) {
+        alert("There are Some mistakes ◬" + err.message);
+    }
+};
+</script>
+   <footer>
+        <div class="container02">
+  <div id="stars"></div>
+  <div id="stars2"></div>
+  <div id="stars3"></div><br>
+  <div><p>Family Cloud is a service regulated by the Ministry of Communications<br>
+    System updated | <span>2026</span> data it's ready<br>
+    All data is stored and synchronized with the Iraqi national cloud</p></div><br>
+</div>
+    </footer>
+</body>
+</html>

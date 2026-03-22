@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="website icon" type="png" href="Media/family-ic90on-8.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Cloud System-IQ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container01">
+  <div id="stars"></div>
+  <div id="stars2"></div>
+  <div id="stars3"></div>
+  <div><h1>FCS-<span>IQ<img src="Media/mimi.png" alt="cloud-icon" width="150px" height="150px" align="center"></span></h1><p><b>F</b>amily &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>C</b>loud &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>S</b>ystem-IQ</p><br></div>
+</div>
+    </header>
+    <nav>
+      <li>
+        <ul>
+          <div class="login"><a href="inbox.html">Inbox</a></div>
+          <div class="login"><a href="login.html">Log-Up</a></div>
+</ul>
+</li>
+    </nav><br>
+    <div class="slider">
+  <div class="slider-track">
+    <div class="slide"><img src="Media/img01.jpg" alt="01"></div>
+    <div class="slide"><img src="Media/img02.jpg" alt="02"></div>
+    <div class="slide"><img src="Media/img03.jpg" alt="03"></div>
+    <div class="slide"><img src="Media/img01.jpg" alt="01"></div>
+  </div>
+</div>
+    <div class="News"><a href="news.html">Watch more News</div></a>
+    <div class="main-window">
+      <center>
+        <img src="Media/family-ic90on-8.png" alt="family-icon" width="200px" height="200px" class="pic01"><br><br>
+        <input type="password" id="passCode" class="pass" placeholder="Enter Password">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <button onclick="checkPassword()" class="open"><img src="Media/158709.png" alt="padlock" width="20px" height="20px"></button>
+</div>
+    </center>
+    <div class="FI"><a href="form.html">Family Data Upload  ⇬ </div></a><br>
+    <script>
+function checkPassword() {
+    const enteredPass = document.getElementById('passCode').value;
+    const correctPass = "12345"; 
+    if (enteredPass === correctPass) {
+        window.open('vault.html', '_blank');
+    } else {
+        alert("Password incorect, please Try again !");
+    }
+}
+</script>
+    <footer>
+        <div class="container02">
+  <div id="stars"></div>
+  <div id="stars2"></div>
+  <div id="stars3"></div><br>
+  <div><p>Family Cloud is a service regulated by the Ministry of Communications<br>
+    System updated | <span>2026</span> data it's ready<br>
+    All data is stored and synchronized with the Iraqi national cloud</p></div><br>
+</div>
+    </footer>
+</body>
+</html>
